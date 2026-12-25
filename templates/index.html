@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mednizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <section class="hero">
+            <p class="eyebrow">Medication help, made gentler</p>
+            <h1>Mednizer</h1>
+            <p class="intro">
+                Scan a medication label or upload a photo, then ask Mednizer anything you want in plain language.
+            </p>
+        </section>
+
+        <section class="top-layout">
+            <section class="panel capture-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Capture the label</h2>
+                        <p>Use your camera live or choose a photo if that is easier.</p>
+                    </div>
+                    <span id="status-pill" class="status-pill">Starting camera…</span>
+                </div>
+
+                <div class="viewer">
+                    <video id="camera-feed" autoplay playsinline muted></video>
+                    <img id="image-preview" alt="Uploaded medication preview" hidden>
+                </div>
+
+                <div class="controls">
+                    <button id="scan-button" class="primary-button" disabled>Analyze live camera</button>
+                    <button id="upload-button" class="secondary-button">Choose photo</button>
+                    <button id="clear-upload-button" class="ghost-button" hidden>Use camera instead</button>
+                    <input id="file-input" type="file" accept="image/*" hidden>
+                </div>
+
+                <div class="toolbar">
+                    <label for="language-select">Conversation language</label>
+                    <select id="language-select">
+                        <option value="English">English</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="Mandarin Chinese">Mandarin Chinese</option>
+                        <option value="Cantonese">Cantonese</option>
+                        <option value="French">French</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="panel history-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Medication history</h2>
+                        <p>Recent scans are kept in your browser cookies on this device.</p>
+                    </div>
+                </div>
+                <div id="history-list" class="history-list"></div>
+            </section>
+        </section>
+
+        <section class="panel response-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Medication conversation</h2>
+                    <p>Mednizer will explain the medicine, what it is commonly good for, and answer follow-up questions.</p>
+                </div>
+                <button id="speak-button" class="secondary-button" hidden>Replay latest voice</button>
+            </div>
+
+            <div class="response-grid">
+                <article class="card">
+                    <h3>What the label says</h3>
+                    <p id="ocr-meta" class="card-meta"></p>
+                    <pre id="extracted-text">No scan yet.</pre>
+                </article>
+                <article class="card conversation-card">
+                    <h3>Ask about this medication</h3>
+                    <p id="audio-meta" class="card-meta"></p>
+                    <div id="conversation-thread" class="conversation-thread" aria-live="polite"></div>
+                    <div id="suggested-questions" class="suggested-questions"></div>
+                    <form id="chat-form" class="chat-form">
+                        <input id="chat-input" type="text" placeholder="Ask what this medicine is for, how to take it, or what to ask a pharmacist." disabled>
+                        <button id="voice-input-button" type="button" class="secondary-button" disabled>Speak question</button>
+                        <button id="chat-submit" type="submit" class="primary-button" disabled>Ask</button>
+                    </form>
+                    <p id="voice-input-meta" class="card-meta"></p>
+                    <audio id="audio-player" controls hidden preload="none"></audio>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
