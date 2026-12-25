@@ -1,0 +1,5 @@
+flask
+requests
+python-dotenv
+rapidocr-onnxruntime
+urllib3<2
